@@ -1,0 +1,36 @@
+/* admin.css */
+
+table {
+  width: 80%;
+  margin: auto;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background: #1a2235;
+}
+
+td {
+  background: #121826;
+}
+
+tr:hover td {
+  background: #1f2a44;
+}
+
+/* status colors */
+.active {
+  color: green;
+  font-weight: bold;
+}
+
+.blocked {
+  color: red;
+  font-weight: bold;
+}
