@@ -1,0 +1,74 @@
+package com.bank.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.bank.model.Transaction;
+import com.bank.model.User;
+import com.bank.repository.TransactionRepository;
+import com.bank.repository.UserRepository;
+import com.bank.dto.TransactionDTO;
+
+@Service
+public class TransactionServiceImpl implements TransactionService {
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    // ✅ Get All Transactions (with account numbers)
+    @Override
+    public List<TransactionDTO> getAllTransactions() {
+
+        List<Transaction> list = transactionRepository.findAll();
+        List<TransactionDTO> result = new ArrayList<>();
+
+        for(Transaction t : list)
+        {
+            TransactionDTO dto = new TransactionDTO();
+
+            dto.setId(t.getId());
+            dto.setAmount(t.getAmount());
+            dto.setType(t.getType());
+
+            // 🔹 Sender Account
+            if(t.getSender_id() != null)
+            {
+                User sender = userRepository.findById(t.getSender_id()).orElse(null);
+
+                if(sender != null)
+                    dto.setSenderAccount(sender.getAccountnumber());
+                else
+                    dto.setSenderAccount(null);
+            }
+            else
+            {
+                dto.setSenderAccount(null);
+            }
+
+            // 🔹 Receiver Account
+            if(t.getReceiver_id() != null)
+            {
+                User receiver = userRepository.findById(t.getReceiver_id()).orElse(null);
+
+                if(receiver != null)
+                    dto.setReceiverAccount(receiver.getAccountnumber());
+                else
+                    dto.setReceiverAccount(null);
+            }
+            else
+            {
+                dto.setReceiverAccount(null);
+            }
+
+            result.add(dto);
+        }
+
+        return result;
+    }
+}

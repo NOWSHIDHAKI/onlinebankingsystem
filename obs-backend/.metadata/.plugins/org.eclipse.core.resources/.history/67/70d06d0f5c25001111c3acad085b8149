@@ -1,0 +1,22 @@
+@Override
+public String registerUser(User user) {
+
+    // check email already exists
+    if(userRepository.findByEmail(user.getEmail()) != null) {
+        throw new RuntimeException("Email already exists");
+    }
+
+    // check account number exists
+    if(userRepository.findByAccountnumber(user.getAccountnumber()) != null) {
+        throw new RuntimeException("Account number already exists");
+    }
+
+    // default values
+    user.setBalance(0);
+    user.setRole("USER");
+    user.setStatus("ACTIVE");
+
+    userRepository.save(user);
+
+    return "User Registered Successfully";
+}

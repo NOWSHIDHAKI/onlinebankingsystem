@@ -1,0 +1,32 @@
+package com.bank.service;
+
+import com.bank.model.User;
+
+public interface UserServiceImpl implements UserService{
+	@Override
+	public User register(User user) {
+	    return userRepository.save(user);
+	}
+
+	@Override
+	public User login(String email, String password) {
+	    User user = userRepository.findByEmail(email);
+	    if(user != null && user.getPassword().equals(password)) {
+	        return user;
+	    }
+	    return null;
+	}
+
+	@Override
+	public double getBalance(int userId) {
+	    return userRepository.findById(userId).orElseThrow().getBalance();
+	}
+
+	@Override
+	public User updateProfile(int userId, User newUser) {
+	    User user = userRepository.findById(userId).orElseThrow();
+	    user.setName(newUser.getName());
+	    user.setEmail(newUser.getEmail());
+	    return userRepository.save(user);
+	}
+}

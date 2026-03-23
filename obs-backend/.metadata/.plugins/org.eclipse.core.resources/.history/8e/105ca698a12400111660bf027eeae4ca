@@ -1,0 +1,18 @@
+package com.bank.configuration;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class SwaggerConfig 
+{
+    @Bean
+    public OpenAPI apiInfo() 
+   {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Student Certifiation Portal")
+                        .version("1.0")
+                        .description("Sample Description Here"));
+    }
+}

@@ -1,0 +1,2 @@
+spring.application.name=OBS-BACKEND
+server.port=1234
